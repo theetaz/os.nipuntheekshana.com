@@ -1,0 +1,47 @@
+/* Desktop load-in on the home page: the wallpaper settles first, then the name,
+   the tags, the props in a scattered order, and finally the dock and scroll cue.
+   OsLayout's inline script sets data-intro before first paint and removes it
+   after the last animation, so nothing replays when an element is re-shown. */
+[data-intro=play] {
+  --intro-pop: 480ms;
+  --intro-prop: 420ms;
+  --intro-props-at: 950ms;
+  --intro-prop-step: 60ms;
+}
+[data-intro=play] .wallpaper .wp-rays { animation: k-intro-rays 900ms var(--ease-out) both; }
+[data-intro=play] .wallpaper .wp-dots { animation: k-intro-fade 600ms 150ms var(--ease-out) both; }
+[data-intro=play] :is(.k-greeting, .k-name, .k-hero-native, .k-tag) { animation: k-intro-pop var(--intro-pop) var(--intro-at) var(--ease-pop) both; }
+[data-intro=play] .k-greeting { --intro-at: 380ms; }
+[data-intro=play] .k-name { --intro-at: 460ms; }
+[data-intro=play] .k-hero-native { --intro-at: 580ms; }
+[data-intro=play] .k-tag-cto { --intro-at: 680ms; }
+[data-intro=play] .k-tag-founder { --intro-at: 760ms; }
+[data-intro=play] .k-tag-colombo { --intro-at: 840ms; }
+/* Scattered, not left-to-right, so the desk fills in like things being dropped on it. */
+[data-intro=play] .k-props > li > .k-prop { animation: k-intro-pop var(--intro-prop) calc(var(--intro-props-at) + var(--intro-i) * var(--intro-prop-step)) var(--ease-pop) both; }
+[data-intro=play] .k-props > li:nth-child(1) { --intro-i: 7; }
+[data-intro=play] .k-props > li:nth-child(2) { --intro-i: 10; }
+[data-intro=play] .k-props > li:nth-child(3) { --intro-i: 3; }
+[data-intro=play] .k-props > li:nth-child(4) { --intro-i: 1; }
+[data-intro=play] .k-props > li:nth-child(5) { --intro-i: 5; }
+[data-intro=play] .k-props > li:nth-child(6) { --intro-i: 0; }
+[data-intro=play] .k-props > li:nth-child(7) { --intro-i: 8; }
+[data-intro=play] .k-props > li:nth-child(8) { --intro-i: 4; }
+[data-intro=play] .k-props > li:nth-child(9) { --intro-i: 9; }
+[data-intro=play] .k-props > li:nth-child(10) { --intro-i: 6; }
+[data-intro=play] .k-props > li:nth-child(11) { --intro-i: 11; }
+[data-intro=play] .k-props > li:nth-child(12) { --intro-i: 2; }
+/* The lantern's string fades with the lantern; scaling a hanging string looks wrong. */
+[data-intro=play] .k-lantern-string { animation: k-intro-fade 300ms calc(var(--intro-props-at) + 7 * var(--intro-prop-step)) var(--ease-out) both; }
+[data-intro=play] .os-dock > ul { animation: k-intro-dock 520ms 1500ms var(--ease-out) both; }
+[data-intro=play] .k-scroll-cue { animation: k-intro-pop var(--intro-pop) 1750ms var(--ease-pop) both; }
+/* Behind the first-visit boot screen, hold the opening frame until the boot exits. */
+[data-boot]:not([data-boot-exit])[data-intro] :is(.wp-rays, .wp-dots, .k-greeting, .k-name, .k-hero-native, .k-tag, .k-prop, .k-lantern-string, .os-dock > ul, .k-scroll-cue) { animation-play-state: paused; }
+
+/* Reduced motion keeps a short crossfade and drops all movement. */
+[data-intro=reduce] :is(.k-hello, .k-tag, .k-props, .k-lantern-string, .os-dock > ul, .k-scroll-cue) { animation: k-intro-fade 200ms ease both; }
+
+@keyframes k-intro-rays { from { opacity: 0; scale: .6; rotate: -24deg; } }
+@keyframes k-intro-fade { from { opacity: 0; } }
+@keyframes k-intro-pop { from { opacity: 0; scale: .9; } }
+@keyframes k-intro-dock { from { opacity: 0; translate: 0 calc(100% + 24px); } }

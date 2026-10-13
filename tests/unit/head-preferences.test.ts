@@ -63,4 +63,14 @@ describe('inline head preferences', () => {
     for (const input of ineligible) expect(resolve(input).dataset).not.toHaveProperty('boot');
     expect(resolve({ reduce: true, prefs: { motion: '"full"' } }).dataset.boot).toBe('1');
   });
+
+  it('plays the desktop load-in on every eligible home visit, crossfading under reduced motion', () => {
+    expect(resolve().dataset.intro).toBe('play');
+    expect(resolve({ prefs: { booted: 'true' } }).dataset.intro).toBe('play');
+    expect(resolve({ reduce: true }).dataset.intro).toBe('reduce');
+    expect(resolve({ prefs: { motion: '"reduce"' } }).dataset.intro).toBe('reduce');
+    for (const input of [{ pathname: '/about' }, { hash: '#simple' }, { mobile: true }, { userAgent: 'Googlebot' }, { prefs: { view: '"simple"' } }]) {
+      expect(resolve(input).dataset).not.toHaveProperty('intro');
+    }
+  });
 });
