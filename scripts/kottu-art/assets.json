@@ -619,15 +619,15 @@
       ]
     },
     {
-      "id": "badge-tea",
+      "id": "badge-coffee",
       "family": "badge",
       "W": 56,
       "maxH": 56,
-      "subject": "A small glass of milky Ceylon tea with a curl of steam",
-      "alt": "glass of tea sticker",
+      "subject": "A small mug of hot black coffee with a curl of steam",
+      "alt": "cup of coffee sticker",
       "placement": "intro sentence",
       "colours": [
-        "#FF8A3D"
+        "#E8453C"
       ]
     }
   ]

@@ -31,11 +31,10 @@ function AboutSymbol({ avatarUrl }: { avatarUrl?: string }) {
     <Tile fill="#0FA3A3" />
     <circle cx="32" cy="32" r="20" fill="#0FA3A3" />
     <text style={avatarUrl ? { display: 'none' } : undefined} x="32" y="38" textAnchor="middle" fontFamily={displayFont} fontWeight="600" fontSize="18" fill="#fff">NT</text>
-    {avatarUrl && <>
-      <defs><clipPath id="c-about-avatar"><circle cx="32" cy="32" r="20" /></clipPath></defs>
-      <image href={avatarUrl} x="12" y="12" width="40" height="40" preserveAspectRatio="xMidYMid slice" clipPath="url(#c-about-avatar)" />
-    </>}
-    <circle cx="32" cy="32" r="20" fill="none" stroke="#1B1530" strokeWidth="3" />
+    {avatarUrl
+      // The mascot is a die-cut sticker with its own border, so it sits on the tile uncropped.
+      ? <image href={avatarUrl} x="7" y="7" width="50" height="50" preserveAspectRatio="xMidYMid meet" />
+      : <circle cx="32" cy="32" r="20" fill="none" stroke="#1B1530" strokeWidth="3" />}
   </symbol>;
 }
 

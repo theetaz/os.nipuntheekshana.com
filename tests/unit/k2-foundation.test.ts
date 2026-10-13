@@ -7,11 +7,12 @@ import { checkBudgets } from '../../scripts/check-budgets.mjs';
 import { startStory } from '../../src/os/story/story-runtime';
 import { storyProjects } from '../../src/lib/story-projects';
 
-const features = vi.hoisted(() => Object.fromEntries(['cards', 'board', 'visits', 'workspaces'].map(name => [name, { start: vi.fn(), cleanup: vi.fn() }])) as Record<string, { start: ReturnType<typeof vi.fn>; cleanup: ReturnType<typeof vi.fn> }>);
+const features = vi.hoisted(() => Object.fromEntries(['cards', 'board', 'visits', 'workspaces', 'reveal'].map(name => [name, { start: vi.fn(), cleanup: vi.fn() }])) as Record<string, { start: ReturnType<typeof vi.fn>; cleanup: ReturnType<typeof vi.fn> }>);
 vi.mock('../../src/os/story/story-cards', () => ({ start: features.cards!.start }));
 vi.mock('../../src/os/story/story-board', () => ({ start: features.board!.start }));
 vi.mock('../../src/os/story/story-visits', () => ({ start: features.visits!.start }));
 vi.mock('../../src/os/story/story-workspaces', () => ({ start: features.workspaces!.start }));
+vi.mock('../../src/os/story/story-reveal', () => ({ start: features.reveal!.start }));
 vi.mock('../../src/lib/client-data', () => ({ getClientProjects: async () => [
   { slug: 'salli', title: 'Salli', featured: true, order: 0 },
   { slug: 'vidura', title: 'Vidura', featured: false, order: 1 },
@@ -42,6 +43,7 @@ afterEach(() => { vi.unstubAllGlobals(); });
 describe('story runtime lifecycle', () => {
   it('starts desktop workspaces at once and each feature only near the viewport', async () => {
     const cleanup = startStory(root); await vi.waitFor(() => expect(features.workspaces!.start).toHaveBeenCalledWith(root));
+    await vi.waitFor(() => expect(features.reveal!.start).toHaveBeenCalledWith(root));
     expect(observed).toEqual(new Set([card, board, visits])); expect(features.cards!.start).not.toHaveBeenCalled();
     emit([card]); await vi.waitFor(() => expect(features.cards!.start).toHaveBeenCalledWith(card));
     expect(observed.has(card)).toBe(false); expect(features.board!.start).not.toHaveBeenCalled();

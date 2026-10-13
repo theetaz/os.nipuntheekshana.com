@@ -1,29 +1,30 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const publicDirectory = new URL('../public/', import.meta.url);
-// Read the pure geometry constants without requiring a TypeScript runtime.
-const geometry = await readFile(new URL('../src/os/icons/brand-glyph.ts', import.meta.url), 'utf8');
-const path = geometry.match(/export const BRAND_BLADE_PATH = '([^']+)';/)?.[1];
-const viewBox = geometry.match(/export const BRAND_VIEWBOX = '([^']+)';/)?.[1];
-if (!path || !viewBox) throw new Error('Missing brand geometry constants.');
+const mascot = fileURLToPath(new URL('../src/assets/me/mascot.png', import.meta.url));
 
-const glyph = `<rect x="1" y="1" width="62" height="62" rx="14" fill="#FFC93C" stroke="#1B1530" stroke-width="2"/><g stroke="#1B1530" stroke-width="2"><path d="${path}" transform="rotate(45 32 32)" fill="#FFFDF8"/><path d="${path}" transform="rotate(-45 32 32)" fill="#E8453C"/></g>`;
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${glyph}</svg>\n`;
-await writeFile(new URL('favicon.svg', publicDirectory), favicon);
+// The install icons sit the sticker mascot on the brand's yellow squircle so
+// iOS and Android never fill the transparent corners with black.
+const squircle = (size) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="14" fill="#FFC93C" stroke="#1B1530" stroke-width="2"/></svg>`);
 
-for (const [filename, size, svg] of [
-  ['favicon-32.png', 32, favicon],
-  ['apple-touch-icon.png', 180, favicon],
-  ['icon-192.png', 192, favicon],
-  ['icon-512.png', 512, favicon],
+for (const [filename, size, inset] of [
+  ['favicon-32.png', 32, 0],
+  ['apple-touch-icon.png', 180, 0.1],
+  ['icon-192.png', 192, 0.1],
+  ['icon-512.png', 512, 0.1],
 ]) {
-  // Rasterise at twice the output resolution before downsampling; this also
-  // avoids upscaling the 512 px icon. The encoder adds no timestamp metadata.
-  await sharp(Buffer.from(svg), { density: size * 72 / 32 }).resize(size, size)
-    .png({ compressionLevel: 9, adaptiveFiltering: false, palette: false })
+  const inner = Math.round(size * (1 - 2 * inset));
+  const face = await sharp(mascot).resize(inner, inner).png().toBuffer();
+  const canvas = inset
+    ? sharp(squircle(size)).resize(size, size)
+    : sharp({ create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } });
+  const offset = Math.round((size - inner) / 2);
+  // The encoder adds no timestamp metadata, so reruns are byte-stable.
+  await canvas.composite([{ input: face, left: offset, top: offset }])
+    .png({ compressionLevel: 9, adaptiveFiltering: false, palette: true, quality: 90 })
     .toFile(fileURLToPath(new URL(filename, publicDirectory)));
   console.log(`${filename}: ${size} × ${size}`);
 }
-console.log('favicon.svg: crossed kottu blades');
+await rm(new URL('favicon.svg', publicDirectory), { force: true });

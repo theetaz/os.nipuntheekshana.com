@@ -23,6 +23,7 @@ import { isMac } from './lib/platform';
 import { loadMotionFeatures, preloadMotionFeatures } from './lib/motion-loader';
 import { FEATURES } from './config';
 import { subscribeEggs } from './eggs/startup';
+import { settleIntro } from './shell/intro';
 
 if (typeof document !== 'undefined' && document.documentElement.dataset.mode === 'mobile') {
   void import('./mobile/PhoneRuntime').then(module => module.preloadPhone()).catch(() => {});
@@ -129,6 +130,7 @@ function ClientBootstrap() {
       cleanups.push(() => window.cancelIdleCallback(idle));
     }
     document.documentElement.classList.add('os-ready');
+    cleanups.push(settleIntro());
     history.scrollRestoration = 'manual';
     let storyStopped = false; let storyCleanup: (() => void) | undefined;
     const loadStory = () => { void import('./story/story-runtime').then(module => {

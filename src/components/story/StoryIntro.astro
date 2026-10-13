@@ -1,18 +1,24 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { badgeArt } from '../../lib/kottu-art';
-import { getClientProfile } from '../../lib/client-data';
-const [{ avatar }, lotus, pin, chip, gamepad, tea] = await Promise.all([
-  getClientProfile(), badgeArt('badge-lotus-tower'), badgeArt('badge-pin'),
-  badgeArt('badge-chip'), badgeArt('badge-gamepad'), badgeArt('badge-tea'),
+import { getImage } from 'astro:assets';
+import mascotPng from '../../assets/me/mascot.png';
+// The mascot is already a die-cut sticker, so it sits inline like the badges.
+const mascotVariants = await Promise.all((['avif', 'webp'] as const).map(format =>
+  Promise.all([56, 112].map(width => getImage({ src: mascotPng, width, format })))));
+const [avif, webp] = mascotVariants.map(images => images.map((image, i) => `${image.src} ${56 * (i + 1)}w`).join(', '));
+const mascot = { avif: avif!, webp: webp!, src: mascotVariants[1]![0]!.src, width: 56, height: 56 };
+const [lotus, pin, chip, gamepad, coffee] = await Promise.all([
+  badgeArt('badge-lotus-tower'), badgeArt('badge-pin'),
+  badgeArt('badge-chip'), badgeArt('badge-gamepad'), badgeArt('badge-coffee'),
 ]);
 const stickers = [
-  { image: avatar, alt: 'Nipun', tilt: -6, avatar: true },
+  { image: mascot, alt: 'Nipun', tilt: -6 },
   { image: lotus, alt: 'tiny Lotus Tower sticker', tilt: 6 },
   { image: pin, alt: 'map pin sticker', tilt: -8 },
   { image: chip, alt: 'smiling microchip sticker', tilt: 4 },
   { image: gamepad, alt: 'game controller sticker', tilt: -5 },
-  { image: tea, alt: 'glass of tea sticker', tilt: 8 },
+  { image: coffee, alt: 'cup of coffee sticker', tilt: 8 },
 ];
 ---
 <section id="ws-hello" class="k-sec" data-sec="intro" aria-labelledby="ws-hello-title">
@@ -20,14 +26,14 @@ const stickers = [
   <div class="k-sec-inner">
     <SectionHead id="ws-hello" title="Hello" command="whoami" hiddenTitle />
     <div class="k-sec-content">
-      <p class="k-intro">{stickers.map(({ image, alt, tilt, avatar }, index) => <>
+      <p class="k-intro">{stickers.map(({ image, alt, tilt }, index) => <>
         {index === 0 && <>I'm Nipun </>}
         {index === 1 && <>, an engineer from Colombo </>}
         {index === 2 && <> who builds <strong class="k-marker-data">open data</strong> </>}
         {index === 3 && <> for Sri Lanka, <strong class="k-marker-hardware">tiny-screen hardware</strong> </>}
         {index === 4 && <> and the odd <strong class="k-marker-game">browser game</strong> </>}
-        {index === 5 && <>. Mostly powered by tea </>}
-        <picture class:list={['k-inline-sticker', { 'k-avatar': avatar }]} style={`--tilt:${tilt}deg`}>
+        {index === 5 && <>. Mostly powered by coffee </>}
+        <picture class="k-inline-sticker" style={`--tilt:${tilt}deg`}>
           <source type="image/avif" srcset={image.avif} sizes="(max-width: 1023px) 34px, 56px" />
           <source type="image/webp" srcset={image.webp} sizes="(max-width: 1023px) 34px, 56px" />
           <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />

@@ -62,14 +62,14 @@ test.describe('static scroll story', () => {
     });
   }
 
-  test('the intro has five descriptive badges and a die-cut avatar, all lazy and dimensioned', async ({ page }) => {
+  test('the intro has five descriptive badges and the mascot sticker, all lazy and dimensioned', async ({ page }) => {
     await openStory(page);
     const images = page.locator('#ws-hello img');
     await expect(images).toHaveCount(6);
     expect(await images.evaluateAll(elements => elements.map(image => ({ alt: image.getAttribute('alt'), lazy: image.getAttribute('loading'), width: Number(image.getAttribute('width')) > 0, height: Number(image.getAttribute('height')) > 0 })))).toEqual([
-      'Nipun', 'tiny Lotus Tower sticker', 'map pin sticker', 'smiling microchip sticker', 'game controller sticker', 'glass of tea sticker',
+      'Nipun', 'tiny Lotus Tower sticker', 'map pin sticker', 'smiling microchip sticker', 'game controller sticker', 'cup of coffee sticker',
     ].map(alt => ({ alt, lazy: 'lazy', width: true, height: true })));
-    await expect(page.locator('.k-avatar')).toHaveCSS('border-radius', '50%');
+    await expect(page.locator('.k-intro')).toContainText('Mostly powered by coffee');
     await expect(page.locator('.k-intro')).toContainText("I'm Nipun");
     await expect(page.locator('.k-intro strong')).toHaveText(['open data', 'tiny-screen hardware', 'browser game']);
     const height = (page.viewportSize()?.width ?? 1440) <= 1023 ? '34px' : '56px';
@@ -197,6 +197,16 @@ test.describe('static scroll story', () => {
             const { top, left, width, height } = node.getBoundingClientRect();
             return { top: top + scrollY, left, width, height };
           });
+          // Scroll reveals scale elements while they settle, so measure only at rest.
+          // Staggered reveals start a little later, so wait for a quiet spell.
+          const settled = async () => {
+            for (let quiet = 0; quiet < 3;) {
+              const running = document.getAnimations().filter(animation => animation.id === 'k-reveal' && animation.playState === 'running');
+              if (running.length) { quiet = 0; await Promise.all(running.map(animation => animation.finished.catch(() => {}))); }
+              else { quiet++; await new Promise(done => setTimeout(done, 200)); }
+            }
+          };
+          await settled();
           const before = boxes();
           const position = scrollY;
           for (const image of element.querySelectorAll('img')) {
@@ -207,6 +217,7 @@ test.describe('static scroll story', () => {
           scrollTo({ top: position, behavior: 'instant' });
           await document.fonts.ready;
           await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+          await settled();
           return { before, after: boxes() };
         });
         expect(geometry.after, `${id} image decoding preserves reserved layout`).toEqual(geometry.before);
