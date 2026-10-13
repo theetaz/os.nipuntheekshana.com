@@ -65,11 +65,11 @@ test('the social preview is a complete noindex composition outside the sitemap',
   expect(await sitemap.text()).not.toMatch(/<loc>[^<]*\/og\/?<\/loc>/);
 });
 
-test('the favicon set uses the crossed-blade mark on light and dark surfaces', async ({ page, baseURL }, info) => {
+test('the favicon set uses the sticker mascot on light and dark surfaces', async ({ page, baseURL }, info) => {
   test.skip(info.project.name !== 'chromium', 'One desktop contact sheet records all fixed-size icon assets.');
   mkdirSync(screenshots, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
-  const files = ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+  const files = ['favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
   await page.setContent(`<html lang="en"><title>Kottu OS icons</title><style>
     body{margin:0;font:18px system-ui;color:#1B1530}section{height:450px;display:flex;align-items:center;justify-content:center;gap:48px;background:#FFFDF8}section+section{background:#1B1530;color:#FFFDF8}figure{text-align:center;margin:0}img{width:128px;height:128px;display:block;margin:0 auto 24px}
     </style><body>${['light', 'dark'].map(theme => `<section aria-label="${theme}">${files.map(file => `<figure><img alt="${file}" src="${baseURL}/${file}"><figcaption>${file}</figcaption></figure>`).join('')}</section>`).join('')}</body></html>`);

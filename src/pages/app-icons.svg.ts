@@ -2,12 +2,12 @@ import type { APIRoute } from 'astro';
 import { fontData, getImage } from 'astro:assets';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import avatar from '../assets/me/avatar.png';
+import mascot from '../assets/me/mascot.png';
 import { AppIconSymbols } from '../os/icons/app-icons';
 
 export const prerender = true;
 export const GET: APIRoute = async () => {
-  const avatarUrl = (await getImage({ src: avatar, width: 128, format: 'avif', quality: 55 })).src;
+  const avatarUrl = (await getImage({ src: mascot, width: 128, format: 'avif', quality: 70 })).src;
   const fonts = [['--font-shrikhand', 'display'], ['--font-fraunces', 'fraunces'], ['--font-martian', 'mono']] as const;
   const faces = fonts.map(([variable, name]) => fontData[variable]!.map(face =>
     `@font-face{font-family:KottuIcon-${name};src:url('${face.src[0]!.url}');font-weight:${face.weight};font-style:${face.style};${name === 'mono' ? 'font-stretch:75% 112.5%;' : ''}font-display:swap}`

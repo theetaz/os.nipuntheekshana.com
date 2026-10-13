@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { APP_ICON_SYMBOLS, AppIcon, AppIconSymbols } from '../../src/os/icons/app-icons';
 import { ISLAND_PATH } from '../../src/os/icons/island-glyph';
-import { BRAND_BLADE_PATH, BRAND_VIEWBOX } from '../../src/os/icons/brand-glyph';
 
 const expectedIds = [
   'app-projects', 'app-about', 'app-writing', 'app-messages', 'app-terminal', 'app-maps',
@@ -29,7 +28,7 @@ describe('app icon sprite contract', () => {
   });
 
   it('has unique ids, resolves every internal reference and fits the HTML budget', () => {
-    const sprite = renderSprite('/_astro/avatar.128.avif');
+    const sprite = renderSprite('/_astro/mascot.128.avif');
     const ids = [...sprite.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     expect(new Set(ids).size).toBe(ids.length);
     expect([...sprite.matchAll(/<symbol\b/g)]).toHaveLength(expectedIds.length);
@@ -68,11 +67,11 @@ describe('app icon sprite contract', () => {
     expect(symbols).toContain('fill="#FF7EB6"'); expect(symbols).toContain('fill="#E8453C"');
   });
 
-  it('accepts an escaped avatar URL with a circle crop, and keeps the NT fallback', () => {
-    const symbols = renderSprite('/avatar.avif?a=1&b=2');
-    expect(symbols).toContain('href="/avatar.avif?a=1&amp;b=2"');
-    expect(symbols).toContain('clip-path="url(#c-about-avatar)"');
-    expect(symbols).toContain('width="40" height="40"');
+  it('accepts an escaped mascot URL as an uncropped sticker, and keeps the NT fallback', () => {
+    const symbols = renderSprite('/mascot.avif?a=1&b=2');
+    expect(symbols).toContain('href="/mascot.avif?a=1&amp;b=2"');
+    expect(symbols).not.toContain('clip-path="url(#c-about-avatar)"');
+    expect(symbols).toContain('width="50" height="50"');
     expect(symbols).toContain('>NT</text>');
     expect(symbols).toContain('style="display:none"');
     expect(renderSprite()).not.toContain('style="display:none"');
@@ -92,14 +91,11 @@ describe('app icon sprite contract', () => {
 });
 
 describe('favicon and install assets', () => {
-  it('uses the shared crossed blades on the yellow squircle', () => {
-    const svg = readFileSync(new URL('../../public/favicon.svg', import.meta.url), 'utf8');
-    expect(svg.match(new RegExp(`d="${BRAND_BLADE_PATH}"`, 'g'))).toHaveLength(2);
-    expect(svg).toContain(`viewBox="${BRAND_VIEWBOX}"`);
-    expect(svg).toContain('transform="rotate(45 32 32)" fill="#FFFDF8"');
-    expect(svg).toContain('transform="rotate(-45 32 32)" fill="#E8453C"');
-    expect(svg).toContain('rx="14" fill="#FFC93C" stroke="#1B1530" stroke-width="2"');
-    expect(svg).not.toContain(ISLAND_PATH);
+  it('replaces the crossed-blade SVG with the PNG mascot set', () => {
+    expect(existsSync(new URL('../../public/favicon.svg', import.meta.url))).toBe(false);
+    const layout = readFileSync(new URL('../../src/layouts/OsLayout.astro', import.meta.url), 'utf8');
+    expect(layout).not.toContain('favicon.svg');
+    expect(layout).toContain('href="/favicon-32.png"');
   });
 
   it.each([
