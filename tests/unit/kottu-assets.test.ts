@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 const expected = {
   prop: ['tuktuk', 'thinkpad', 'lotus-tower', 'cricket-bat', 'thambili', 'tea', 'radio', 'lantern', 'ola', 'crbook', 'postbox'],
   sticker: ['lanka-data-layer', 'lanka-price-lens', 'salli', 'agentmeter', 'colombo-atlas', 'geopop', 'vidura', 'mochi', 'gridpulse', 'opentreasury', 'colombo-delivery', 'attendly', 'terrarun', 'goyama', 'mansariya', 'ceylon-hub', 'mendlog', 'open-pay', 'pin-the-city', 'kottu'],
-  badge: ['lotus-tower', 'pin', 'chip', 'gamepad', 'tea'],
+  badge: ['lotus-tower', 'pin', 'chip', 'gamepad', 'coffee'],
 };
 
 describe('Kottu art catalogue and masters', () => {

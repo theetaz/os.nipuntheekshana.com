@@ -23,8 +23,6 @@
 .k-intro { margin: 0 auto; max-width: 22em; text-align: center; font: 600 56px/64px var(--font-ui); }
 .k-inline-sticker { display: inline-block; height: 56px; vertical-align: -.18em; transform: rotate(var(--tilt)); }
 .k-inline-sticker img { width: auto; height: 100%; }
-.k-avatar { width: 56px; border: 8px solid white; outline: 2px solid #1B1530; border-radius: 50%; box-shadow: var(--k-shadow-1); }
-.k-avatar img { width: 100%; border-radius: 50%; }
 .k-intro strong { font-weight: 700; background: linear-gradient(transparent 62%, var(--marker) 62% 90%, transparent 90%); }
 .k-marker-data { --marker: #FF7EB6; }
 .k-marker-hardware { --marker: #0FA3A3; }
@@ -126,7 +124,6 @@ html[data-motion="reduce"] .k-skills li:hover { transform: rotate(var(--tilt)); 
   .k-prompt { font-size: 11px; line-height: 16px; }
   .k-intro { text-align: left; font-size: 30px; line-height: 38px; }
   .k-inline-sticker { height: 34px; }
-  .k-avatar { width: 34px; border-width: 4px; }
   .k-skills li { height: 48px; font-size: 18px; line-height: 22px; }
   .k-skill-icon { width: 48px; }
   .k-bio-layout { margin-top: 0; }

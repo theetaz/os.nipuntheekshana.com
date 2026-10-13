@@ -1085,14 +1085,14 @@
     "approvedAt": "2026-10-13"
   },
   {
-    "id": "badge-tea",
+    "id": "badge-coffee",
     "family": "badge",
-    "sha256OfMaster": "22641fddc67520fa9668aee2315cf829bf654fa9b26790261253ed4c83885908",
-    "sourceFile": "/private/var/folders/4c/_xd1rpdd3w1cxmr2qscmyxkr0000gn/T/kottu-art/k1-20261012/batch-badge-06-mv5irknw/badge-tea.png",
+    "sha256OfMaster": "14ba713a4a130b821d05db59ec24d4ada7a52392347f28047371930ecd0f16f5",
+    "sourceFile": "/private/var/folders/4c/_xd1rpdd3w1cxmr2qscmyxkr0000gn/T/kottu-art/batch-badge-01-mv6jyspe/badge-coffee.png",
     "model": "gpt-6.1-sol",
-    "batch": "batch-badge-06-mv5irknw",
-    "generatedAt": "2026-10-12T17:21:52.988Z",
-    "prompt": "KOTTU INLINE BADGE: A small glass of milky Ceylon tea with a curl of steam",
+    "batch": "batch-badge-01-mv6jyspe",
+    "generatedAt": "2026-10-13T10:43:15.795Z",
+    "prompt": "KOTTU INLINE BADGE: A small mug of hot black coffee with a curl of steam",
     "quality": {
       "avif": 50,
       "webp": 78
@@ -1100,19 +1100,16 @@
     "processing": {
       "sourceDefringe": {
         "radius": 4,
-        "removed": 9213,
-        "repaired": 3221
+        "removed": 6634,
+        "repaired": 3634
       },
       "masterDefringe": {
         "radius": 4,
-        "removed": 307,
-        "repaired": 292
-      },
-      "astroRoundedDimensions": true
+        "removed": 344,
+        "repaired": 307
+      }
     },
-    "approved": true,
-    "placeholder": false,
-    "approvedBy": "owner",
-    "approvedAt": "2026-10-13"
+    "approved": false,
+    "placeholder": false
   }
 ]

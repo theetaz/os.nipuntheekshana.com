@@ -38,4 +38,4 @@ export type BadgeId =
   | 'badge-pin'
   | 'badge-chip'
   | 'badge-gamepad'
-  | 'badge-tea';
+  | 'badge-coffee';

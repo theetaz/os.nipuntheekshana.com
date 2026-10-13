@@ -3352,8 +3352,8 @@
       ]
     },
     {
-      "id": "badge-tea",
-      "sha256OfMaster": "22641fddc67520fa9668aee2315cf829bf654fa9b26790261253ed4c83885908",
+      "id": "badge-coffee",
+      "sha256OfMaster": "14ba713a4a130b821d05db59ec24d4ada7a52392347f28047371930ecd0f16f5",
       "quality": {
         "avif": 50,
         "webp": 78
@@ -3364,8 +3364,8 @@
           "density": 1,
           "width": 56,
           "format": "avif",
-          "bytes": 1849,
-          "astroBytes": 1900,
+          "bytes": 1402,
+          "astroBytes": 1449,
           "cap": 3000,
           "quality": 50
         },
@@ -3374,28 +3374,28 @@
           "density": 1,
           "width": 56,
           "format": "webp",
-          "bytes": 2620,
-          "astroBytes": 2946,
+          "bytes": 2154,
+          "astroBytes": 2184,
           "cap": 5000,
           "quality": 78
         },
         {
           "size": 56,
           "density": 2,
-          "width": 69,
+          "width": 92,
           "format": "avif",
-          "bytes": 2162,
-          "astroBytes": 2321,
+          "bytes": 2488,
+          "astroBytes": 2628,
           "cap": 6000,
           "quality": 50
         },
         {
           "size": 56,
           "density": 2,
-          "width": 69,
+          "width": 92,
           "format": "webp",
-          "bytes": 2818,
-          "astroBytes": 3286,
+          "bytes": 2922,
+          "astroBytes": 3260,
           "cap": 10000,
           "quality": 78
         }
