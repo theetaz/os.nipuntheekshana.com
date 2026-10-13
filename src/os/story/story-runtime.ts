@@ -21,5 +21,6 @@ export function startStory(root: Element = document.getElementById('story')!): (
   }, { rootMargin: '800px' });
   for (const selector of Object.keys(loaders)) for (const el of root.querySelectorAll(selector)) observer.observe(el);
   if (document.documentElement.dataset.mode === 'desktop') void start(root, () => import('./story-workspaces')).catch(() => {});
+  void start(root, () => import('./story-reveal')).catch(() => {});
   return () => { stopped = true; observer.disconnect(); cleanups.reverse().forEach(cleanup => cleanup()); };
 }
